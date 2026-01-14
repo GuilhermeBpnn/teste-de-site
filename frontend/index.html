@@ -1,0 +1,144 @@
+<!-- ==================================================
+ PROJETO COMPLETO – FRONTEND + RESPONSIVIDADE + BACKEND
+================================================== -->
+
+<!-- =====================
+ ARQUIVO: index.html
+===================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresa de Serviços</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader" class="loader oculto">
+    <div class="spinner"></div>
+</div>
+
+
+<!-- LOGIN -->
+<section id="login" class="tela">
+    <h2>Área do Cliente</h2>
+    <input id="usuario" placeholder="Usuário">
+    <input id="senha" type="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+
+    <button onclick="mostrarCadastro()">Cadastrar novo usuário</button>
+    <p id="msg"></p>
+</section>
+
+<!-- CADASTRO (INVISÍVEL) -->
+<section id="cadastro" class="tela oculto">
+    <h2>Cadastrar Usuário</h2>
+
+    <input id="novoUser" placeholder="Usuário">
+    <input id="novaSenha" type="password" placeholder="Senha">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+    <button onclick="voltarLogin()">Voltar</button>
+
+    <p id="msgCadastro"></p>
+</section>
+
+<!-- SITE (INVISÍVEL ATÉ LOGIN) -->
+<div id="site" class="oculto">
+    <!-- MENU + MÓDULOS -->
+
+<header class="menu">
+    <h1>Minha Empresa</h1>
+    <nav>
+        <button onclick="abrir('servicos', this)">Serviços</button>
+        <button onclick="abrir('sobre', this)">Sobre</button>
+        <button onclick="abrir('pedidos', this)">Pedidos</button>
+        <button id="menu-admin" onclick="abrir('admin', this)" style="display:none">
+           Admin
+         </button>
+
+        <button onclick="logout()">Sair</button>
+    </nav>
+</header>
+
+
+
+<main>
+
+    <div id="skeleton" class="skeleton oculto">
+    <div class="skeleton-item"></div>
+    <div class="skeleton-item"></div>
+    <div class="skeleton-item"></div>
+</div>
+
+<section id="sobre" class="modulo">
+  <h2>Sobre</h2>
+  <p>Empresa focada em tecnologia moderna.</p>
+</section>
+
+<section id="pedidos" class="modulo">
+  <h2>Acompanhar pedidos</h2>
+
+  <button type="button" onclick="carregarMeusPedidos()">Atualizar lista</button>
+
+  <div id="listaPedidos" style="margin-top:15px;"></div>
+</section>
+
+
+<div id="conteudo-real"></div>
+
+
+    <section id="servicos" class="modulo ativo">
+  <h2>Serviços</h2>
+  <p>Solicite um serviço preenchendo os dados abaixo.</p>
+
+  <div class="form-box">
+    <label>Tipo de serviço</label>
+    <select id="servicoSelect">
+      <option value="Criação de site">Criação de site</option>
+      <option value="Manutenção">Manutenção</option>
+      <option value="Consultoria">Consultoria</option>
+    </select>
+
+    <label>Descrição</label>
+    <textarea id="servicoDescricao" rows="4" placeholder="Descreva o que você precisa..."></textarea>
+
+    <button type="button" onclick="criarPedido()">Solicitar serviço</button>
+
+    <p id="msgServico" class="msg"></p>
+  </div>
+</section>
+
+
+
+<div id="admin" class="modulo">
+    <h2>Painel Administrativo</h2>
+
+    <div class="admin-cards">
+        <div class="card">
+            <h3>Total de Pedidos</h3>
+            <span id="total-pedidos">0</span>
+        </div>
+
+        <div class="card">
+            <h3>Pedidos Pendentes</h3>
+            <span id="pendentes">0</span>
+        </div>
+
+        <div class="card">
+            <h3>Pedidos Concluídos</h3>
+            <span id="concluidos">0</span>
+        </div>
+    </div>
+
+    <div id="admin-conteudo" class="admin-lista"></div>
+</div>
+
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

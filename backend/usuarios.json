@@ -1,0 +1,22 @@
+[
+  {
+    "user": "admin",
+    "senha": "admin",
+    "role": "admin"
+  },
+  {
+    "user": "Yoru",
+    "senha": "1345",
+    "role": "cliente"
+  },
+  {
+    "user": "wesley",
+    "senha": "gustem",
+    "role": "cliente"
+  },
+  {
+    "user": "valeria",
+    "senha": "1234",
+    "role": "cliente"
+  }
+]
